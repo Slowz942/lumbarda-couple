@@ -35,6 +35,19 @@ jobs:
                 --exclude '*.md' --exclude '.gitignore' ./ /tmp/site/
           ls -la /tmp/site
 
+      - name: Liens de calendrier (secret AVAILABILITY_ICAL)
+        env:
+          ICAL: ${{ secrets.AVAILABILITY_ICAL }}
+        run: |
+          if [ -n "$ICAL" ]; then
+            printf '%s' "$ICAL" > /tmp/site/availability-links.json
+            python3 -c "import json,sys; d=json.load(open('/tmp/site/availability-links.json')); sys.exit(0 if isinstance(d,dict) else 1)" \
+              || { echo "::error::Secret AVAILABILITY_ICAL : JSON invalide"; exit 1; }
+            echo "Liens de calendrier ajoutés (contenu masqué)."
+          else
+            echo "Pas de secret AVAILABILITY_ICAL : le calendrier du site ne grise aucune date."
+          fi
+
       - name: Envoyer sur OVH (SFTP)
         env:
           HOST: ${{ secrets.OVH_FTP_HOST }}

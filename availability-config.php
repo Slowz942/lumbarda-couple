@@ -14,8 +14,13 @@
  *                  => une fois Smoobu en place, UN SEUL lien Smoobu par appartement suffit,
  *                     car Smoobu regroupe déjà Booking + Airbnb + site.
  *
- * Le lien doit commencer par https://  — laissez [] tant que vous ne l'avez pas.
- * Ce fichier n'est jamais accessible depuis internet (bloqué par .htaccess).
+ * IMPORTANT : le dépôt GitHub est PUBLIC. N'écrivez jamais les liens dans ce fichier,
+ * ils exposeraient les réservations. Mettez-les dans le secret GitHub AVAILABILITY_ICAL
+ * (Settings > Secrets and variables > Actions), au format :
+ *   {"apt1":["https://...booking...","https://...airbnb..."],"apt2":[...],"apt3":[...],"apt4":[...]}
+ * Au déploiement, ce secret devient le fichier availability-links.json sur OVH,
+ * lu en priorité par availability.php. Ce fichier-ci reste vide.
+ * Ces fichiers ne sont jamais accessibles depuis internet (bloqués par .htaccess).
  */
 return [
     'apt1' => [],

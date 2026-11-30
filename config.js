@@ -34,12 +34,48 @@ window.LT_CONFIG = {
 
   /* Règles affichées dans le calendrier du site */
   maxGuests: 2,   // personnes maximum par appartement
-  minNights: 1,   // nombre de nuits minimum hors saison
+  minNights: 2,   // nombre de nuits minimum si une date n'est dans aucune période ci-dessous
 
-  /* Minimum de nuits par période (format "MM-JJ", selon la date d'arrivée).
-     Haute saison d'été : 7 nuits minimum. Modifiez les dates si besoin. */
-  seasons: [
-    { from: "07-01", to: "08-31", minNights: 7 }
+  /* =============================================================
+     GRILLE TARIFAIRE — la seule chose à modifier pour changer les prix
+     =============================================================
+     Une ligne par période (dates au format "MM-JJ", du ... au ... inclus).
+       price     : prix par nuit EN DIRECT sur ce site (en euros)
+       platform  : prix par nuit sur Booking.com / Airbnb (affiché barré, pour montrer l'économie)
+       minNights : nombre de nuits minimum, selon la date d'arrivée
+       cancel    : conditions d'annulation
+                   "moderate" = annulation gratuite jusqu'à 5 jours avant l'arrivée
+                   "limited"  = annulation gratuite jusqu'à 14 jours avant l'arrivée
+                   "firm"     = annulation gratuite jusqu'à 30 jours avant l'arrivée
+     Le tableau « Tarifs » du site, le calendrier de réservation et
+     l'estimation du prix utilisent automatiquement ces lignes.
+     ============================================================= */
+  rates: [
+    { from: "01-01", to: "03-31", price:  89, platform:  99, minNights: 2, cancel: "moderate" },
+    { from: "04-01", to: "04-30", price:  98, platform: 109, minNights: 2, cancel: "moderate" },
+    { from: "05-01", to: "05-31", price: 107, platform: 119, minNights: 3, cancel: "limited"  },
+    { from: "06-01", to: "06-18", price: 125, platform: 139, minNights: 3, cancel: "limited"  },
+    { from: "06-19", to: "06-30", price: 143, platform: 159, minNights: 3, cancel: "firm"     },
+    { from: "07-01", to: "07-16", price: 161, platform: 179, minNights: 5, cancel: "firm"     },
+    { from: "07-17", to: "08-13", price: 179, platform: 199, minNights: 7, cancel: "firm"     },
+    { from: "08-14", to: "08-31", price: 161, platform: 179, minNights: 5, cancel: "firm"     },
+    { from: "09-01", to: "09-17", price: 143, platform: 159, minNights: 5, cancel: "limited"  },
+    { from: "09-18", to: "09-30", price: 125, platform: 139, minNights: 3, cancel: "limited"  },
+    { from: "10-01", to: "10-31", price: 107, platform: 119, minNights: 2, cancel: "moderate" },
+    { from: "11-01", to: "12-31", price:  89, platform:  99, minNights: 2, cancel: "moderate" }
+  ],
+
+  /* Dates particulières : elles passent avant la grille ci-dessus */
+  specialDates: [
+    { dates: ["12-24", "12-31"], price: 134, platform: 149, minNights: 2, cancel: "firm",
+      label: { fr: "24 et 31 décembre", en: "24 and 31 December", it: "24 e 31 dicembre", de: "24. und 31. Dezember", hr: "24. i 31. prosinca" } }
+  ],
+
+  /* Dernière minute : réduction sur les dates encore libres, selon le nombre de jours avant l'arrivée.
+     Appliquée automatiquement à l'estimation affichée dans le calendrier. */
+  lastMinute: [
+    { daysBefore: 3, discount: 15 },   // à 3 jours ou moins de l'arrivée : -15 %
+    { daysBefore: 7, discount: 10 }    // à 7 jours ou moins de l'arrivée : -10 %
   ],
 
   /* -------- URL GÉNÉRALE (page listant tous les appartements) --------

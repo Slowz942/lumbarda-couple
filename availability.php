@@ -17,8 +17,17 @@ header('Cache-Control: public, max-age=300');
 
 const CACHE_TTL = 900; // secondes
 
+/* Liens iCal : d'abord availability-links.json, créé au déploiement à partir du secret GitHub
+   AVAILABILITY_ICAL (le dépôt est public : les liens ne doivent jamais y être écrits).
+   À défaut, availability-config.php (laissé vide dans le dépôt). */
+$linksFile  = __DIR__ . '/availability-links.json';
 $configFile = __DIR__ . '/availability-config.php';
-$feeds = is_file($configFile) ? (require $configFile) : [];
+$feeds = [];
+if (is_file($linksFile)) {
+    $decoded = json_decode((string)file_get_contents($linksFile), true);
+    if (is_array($decoded)) { $feeds = $decoded; }
+}
+if (!$feeds && is_file($configFile)) { $feeds = require $configFile; }
 $units = ['apt1' => [], 'apt2' => [], 'apt3' => [], 'apt4' => []];
 
 $configured = false;

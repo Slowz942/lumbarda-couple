@@ -27,6 +27,32 @@ Le site **n’encaisse rien** et **ne bloque pas les dates tout seul** : c’est
 
 Le formulaire **« Contact »** (questions sans réservation) fonctionne de la même façon : email structuré pour toi, accusé de réception pour le visiteur.
 
+## 2 bis. Tarifs et calendriers, en attendant Nowistay
+
+### Changer un prix
+
+Tout est dans `config.js`, bloc `rates` : une ligne par période, avec le prix en direct (`price`), le prix sur Booking et Airbnb (`platform`, affiché barré), le séjour minimum (`minNights`) et les conditions d’annulation (`cancel`). Les dates particulières, comme le 24 et le 31 décembre, sont dans `specialDates`, et les réductions de dernière minute dans `lastMinute`.
+
+Le tableau « Tarifs » du site, le calendrier de réservation et l’estimation du prix se mettent à jour tout seuls. Seuls deux textes sont fixes dans `index.html` : le badge « À partir de 98 €/nuit » sur les photos et la réponse de la FAQ sur les prix. Pense à les modifier aussi si les prix d’avril ou de l’hiver changent.
+
+### Synchroniser les calendriers
+
+Le calendrier du site grise automatiquement les dates déjà réservées, en lisant le calendrier de chaque appartement sur Booking, Airbnb et Google Agenda.
+
+1. **Booking.com** : Extranet > Tarifs et disponibilités > Synchronisation des calendriers > Exporter. Copie le lien de chaque appartement.
+2. **Airbnb** : Calendrier > Disponibilités > Synchroniser les calendriers > Exporter le calendrier. Copie le lien de chaque annonce.
+3. **Réservations en direct** : dans Google Agenda, avec le compte lesterrasses.lumbarda@gmail.com, crée un agenda par appartement, de « Appartement 1 » à « Appartement 4 ». Chaque réservation directe confirmée devient un événement, du jour d’arrivée au jour de départ. Dans les paramètres de chaque agenda, copie l’« Adresse secrète au format iCal », puis importe-la dans Booking et dans Airbnb pour l’appartement correspondant. Les dates réservées en direct se bloquent alors toutes seules sur les plateformes.
+4. Vérifie aussi que Booking importe le calendrier Airbnb, et inversement.
+5. Envoie-moi tous les liens par message privé. Je les enregistre dans le secret GitHub `AVAILABILITY_ICAL`, jamais dans un fichier du dépôt, qui est public. Format du secret :
+
+```
+{"apt1":["lien Booking","lien Airbnb","lien Google Agenda"],"apt2":[...],"apt3":[...],"apt4":[...]}
+```
+
+Ensuite, une mise en ligne suffit pour activer la synchronisation.
+
+Limite : ces calendriers se mettent à jour avec quelques heures de décalage. Le risque de double réservation est faible mais pas nul. Il disparaît avec Nowistay, prévu en mars.
+
 ## 3. Dans 2–3 mois : passer à Smoobu (zéro doublon, paiement en ligne)
 
 Smoobu est un « channel manager » : un seul calendrier relié officiellement à Booking.com, Airbnb et ton site. Dès qu’une nuit est vendue quelque part, elle est bloquée partout, en temps réel, et le client paie par carte au moment de réserver. Le site est **déjà prêt** pour ça : il suffira de créer le compte Smoobu, de connecter Booking et Airbnb, puis de coller un lien dans un fichier (procédure pas à pas dans le dossier 08). Compte une heure.
@@ -46,7 +72,7 @@ Voir le dossier 03. En résumé : chaque appartement a son QR code ; le voyageur
 
 ## 6. Modifier le site
 
-Voir le dossier 01, « Modifier le site soi-même ». Les trois modifications courantes : compléter le guide (`livret-accueil/guide-config.js`), changer un texte (`index.html`), changer une règle du calendrier (`config.js`).
+Voir le dossier 01, « Modifier le site soi-même ». Les trois modifications courantes : compléter le guide (`livret-accueil/guide-config.js`), changer un texte (`index.html`), changer une règle du calendrier ou un prix (`config.js`, voir 2 bis).
 
 ## 7. Sécurité : ce qui est en place
 

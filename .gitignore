@@ -5,3 +5,4 @@ Thumbs.db
 .htpasswd
 node_modules/
 .claude/
+availability-links.json
