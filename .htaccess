@@ -9,6 +9,15 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^(.*)$ https://lesterrasses-lumbarda.com/$1 [R=301,L]
 
+# ---- Livret d'accueil ----
+# Anciennes adresses /guide/... (QR codes déjà imprimés) : redirection vers /livret-accueil/...
+RewriteRule ^guide/?$ /livret-accueil/ [R=301,L]
+RewriteRule ^guide/(.+)$ /livret-accueil/$1 [R=301,L]
+# Chaque page du livret (/livret-accueil/parking, /livret-accueil/wifi...) est servie par livret-accueil/index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^livret-accueil/([a-z0-9-]+)/?$ /livret-accueil/index.html [L]
+
 # ---- Pas de listing de répertoire ----
 Options -Indexes
 

@@ -46,7 +46,7 @@ Voir le dossier 03. En résumé : chaque appartement a son QR code ; le voyageur
 
 ## 6. Modifier le site
 
-Voir le dossier 01, « Modifier le site soi-même ». Les trois modifications courantes : compléter le guide (`guide/guide-config.js`), changer un texte (`index.html`), changer une règle du calendrier (`config.js`).
+Voir le dossier 01, « Modifier le site soi-même ». Les trois modifications courantes : compléter le guide (`livret-accueil/guide-config.js`), changer un texte (`index.html`), changer une règle du calendrier (`config.js`).
 
 ## 7. Sécurité : ce qui est en place
 
@@ -148,7 +148,7 @@ Pas de compilation ni d’outil : télécharge le code (dossier 02, « Code sour
 | Site | HTML / CSS / JavaScript statique, un fichier `index.html`, textes 5 langues dans `var T={...}`, configuration réservation `config.js` |
 | Formulaires | `request.php` (demande de réservation) et `contact.php` (contact), PHP natif OVH, envoi via `mail()`, expéditeur `no-reply@lesterrasses-lumbarda.com`, destinataire `TO_EMAIL` |
 | Disponibilités | `availability.php` + `availability-config.php` : peut lire les calendriers iCal de Booking / Airbnb pour griser les dates déjà prises (liens à renseigner, optionnel avant Smoobu) |
-| Guide d’accueil | `guide/index.html` + `guide/guide-config.js`, QR dans `guide/qr/`, cartes `guide/cartes.html` |
+| Guide d’accueil | `livret-accueil/index.html` + `livret-accueil/guide-config.js`, QR dans `livret-accueil/qr/`, cartes `livret-accueil/cartes.html` |
 | Sécurité | `.htaccess` : HTTPS forcé, HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy ; fichiers `.md`, `.git`, `.htpasswd`, config bloqués |
 | Pages légales | `mentions-legales.html`, `cgv.html`, `confidentialite.html`, style `legal.css` |
 | Cookies | Aucun cookie, aucun traceur : pas de bandeau nécessaire (seule la langue est mémorisée dans le navigateur) |
