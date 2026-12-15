@@ -67,6 +67,16 @@ ServerSignature Off
   ExpiresByType text/html  "access plus 0 seconds"
 </IfModule>
 
+# ---- Réglages modifiables (prix, livret) : le navigateur vérifie toujours la dernière version ----
+<FilesMatch "^(config|guide-config)\.js$">
+  <IfModule mod_expires.c>
+    ExpiresActive Off
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
+
 # ---- Limite taille des POST (formulaire) ----
 <IfModule mod_php.c>
   php_value post_max_size 64K
