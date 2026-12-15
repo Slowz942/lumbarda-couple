@@ -1,17 +1,17 @@
 name: Déploiement OVH
 
-# Chaque push sur "main" met le site en ligne automatiquement via SFTP (chiffré).
-# Secrets à créer dans GitHub > Settings > Secrets and variables > Actions :
-#   OVH_FTP_HOST      ex : ftp.cluster129.hosting.ovh.net
-#   OVH_FTP_USER      identifiant FTP OVH (ex : lestern)
-#   OVH_FTP_PASSWORD  mot de passe FTP OVH
-#   OVH_FTP_DIR       dossier cible, généralement "www/"  (avec le / final)
+permissions:
+  contents: read
 
-# DÉPLOIEMENT AUTOMATIQUE SUSPENDU le 18/09/2026 : la bonne version du site
-# est celle restaurée sur OVH. Ne relancer qu'après l'avoir intégrée au dépôt.
-#
+# Met le site en ligne sur OVH par SFTP (chiffré).
 # Pour déployer : bouton "Run workflow" sur GitHub, ou modifier le fichier
-# .github/deploy.trigger (n'importe quel contenu) et enregistrer.
+# .github/deploy.trigger (n'importe quel contenu) et l'envoyer sur GitHub.
+#
+# Secrets nécessaires (GitHub > Settings > Secrets and variables > Actions) :
+#   OVH_FTP_HOST, OVH_FTP_USER, OVH_FTP_PASSWORD, OVH_FTP_DIR (dossier cible, ex. www/)
+#   AVAILABILITY_ICAL (facultatif) : liens des calendriers Airbnb / Booking, au format JSON.
+#   Le dépôt est public : ces valeurs ne doivent jamais être écrites dans un fichier du dépôt.
+
 on:
   workflow_dispatch:
   push:

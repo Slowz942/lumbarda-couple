@@ -20,6 +20,7 @@ const RATE_LIMIT  = 5;
 const RATE_WINDOW = 3600;
 const MAX_GUESTS  = 2;
 
+header_remove('X-Powered-By');
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
@@ -63,6 +64,7 @@ $lastMin   = preg_match('/^\d{1,2}$/', (string)($_POST['lastminute'] ?? '')) ? (
 $estLabel  = $estimate ? number_format($estimate, 0, ',', ' ') . ' €' . ($lastMin ? " (dont −$lastMin % dernière minute)" : '') . ' — estimation affichée sur le site, à vérifier' : '';
 
 if ($name === '' || mb_strlen($name) < 2)          reply(false, 'name');
+if (preg_match('~(https?:|://|www\.|@|\.(com|net|org|info|biz|ru|cn|xyz|top|io|ly|me|site|online|shop|click|link)\b)~i', $name)) reply(false, 'name');
 if (!filter_var($email, FILTER_VALIDATE_EMAIL))    reply(false, 'email');
 $dIn  = DateTime::createFromFormat('Y-m-d', $checkin);
 $dOut = DateTime::createFromFormat('Y-m-d', $checkout);

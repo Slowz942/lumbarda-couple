@@ -18,6 +18,7 @@ const RATE_LIMIT   = 5;      // envois max par IP...
 const RATE_WINDOW  = 3600;   // ...par fenêtre (secondes)
 /* ----------------------------------- */
 
+header_remove('X-Powered-By');
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
@@ -71,7 +72,7 @@ $clean = fn(string $v, int $max): string => mb_substr(trim(preg_replace('/[\r\n\
 $name      = $clean((string)($_POST['name'] ?? ''), 100);
 $email     = $clean((string)($_POST['email'] ?? ''), 150);
 $apartment = $clean((string)($_POST['apartment'] ?? ''), 40);
-$fmt       = fn(string $d): string => preg_match('/^(d{4})-(d{2})-(d{2})$/', $d, $x) ? "$x[3]/$x[2]/$x[1]" : '';
+$fmt       = fn(string $d): string => preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $d, $x) ? "$x[3]/$x[2]/$x[1]" : '';
 $dIn       = $fmt((string)($_POST['date_in'] ?? ''));
 $dOut      = $fmt((string)($_POST['date_out'] ?? ''));
 $dates     = ($dIn || $dOut) ? trim($dIn . ' → ' . $dOut, ' →') : $clean((string)($_POST['dates'] ?? ''), 80);
@@ -79,6 +80,7 @@ $lang      = preg_match('/^[a-z]{2}$/', (string)($_POST['lang'] ?? '')) ? $_POST
 $message   = mb_substr(trim((string)($_POST['message'] ?? '')), 0, 3000);
 
 if ($name === '' || mb_strlen($name) < 2)                     reply(false, 'name');
+if (preg_match('~(https?:|://|www\.|@|\.(com|net|org|info|biz|ru|cn|xyz|top|io|ly|me|site|online|shop|click|link)\b)~i', $name)) reply(false, 'name');
 if (!filter_var($email, FILTER_VALIDATE_EMAIL))               reply(false, 'email');
 if ($message === '' || mb_strlen($message) < 10)              reply(false, 'message');
 if (preg_match('/https?:\/\/\S+.*https?:\/\/\S+.*https?:\/\//is', $message)) reply(false, 'spam');

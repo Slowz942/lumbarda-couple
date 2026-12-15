@@ -44,7 +44,7 @@ ErrorDocument 404 /404.html
   # CSP : autorise polices Google, Leaflet (unpkg), tuiles CARTO, images externes,
   # et les moteurs de réservation (Smoobu / Beds24 / Lodgify) en iframe.
   Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self'; frame-src https://booking.smoobu.com https://*.smoobu.com https://beds24.com https://*.beds24.com https://*.lodgify.com https://checkout.stripe.com https://js.stripe.com; upgrade-insecure-requests"
-  Header unset X-Powered-By
+  Header always unset X-Powered-By
   Header unset Server
 </IfModule>
 ServerSignature Off
