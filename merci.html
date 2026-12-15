@@ -20,6 +20,8 @@ p{color:rgba(255,255,255,.78);font-size:1rem;line-height:1.7;margin-bottom:12px}
 a.b{display:inline-block;padding:14px 28px;border-radius:50px;text-decoration:none;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;font-weight:500}
 a.g{background:#C9A96E;color:#fff}a.g:hover{background:#b8944f}
 a.o{border:1px solid rgba(255,255,255,.4);color:#fff}a.o:hover{border-color:#C9A96E;color:#C9A96E}
+.gift{display:inline-flex;align-items:center;gap:9px;padding:9px 18px;margin:0 0 20px;border:1px solid rgba(201,169,110,.6);border-radius:40px;background:rgba(201,169,110,.12);color:#E9D3A6;font-size:.9rem;font-weight:400}
+.gift svg{width:17px;height:17px;stroke:#C9A96E;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .langs{margin-top:34px;font-size:.78rem;letter-spacing:2px}
 .langs a{color:rgba(255,255,255,.55);text-decoration:none;margin:0 6px}
 .langs a.on{color:#C9A96E}
@@ -30,6 +32,7 @@ a.o{border:1px solid rgba(255,255,255,.4);color:#fff}a.o:hover{border-color:#C9A
   <div class="logo"></div>
   <p class="k" id="k">Réservation confirmée</p>
   <h1 id="t">Merci pour votre réservation !</h1>
+  <p class="gift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span id="g">Réservé en direct : les frais de ménage vous sont offerts.</span></p>
   <p id="p1">Votre paiement a bien été reçu. Vous allez recevoir un reçu de Stripe, puis notre confirmation par email avec tous les détails de votre séjour.</p>
   <p id="p2">Le code de la boîte à clés vous sera envoyé avant votre arrivée. En attendant, tout ce qu’il faut savoir est dans notre livret d’accueil.</p>
   <div class="btns">
@@ -41,11 +44,11 @@ a.o{border:1px solid rgba(255,255,255,.4);color:#fff}a.o:hover{border-color:#C9A
 <script>
 {
   const T={
-    fr:{k:"Réservation confirmée",t:"Merci pour votre réservation !",p1:"Votre paiement a bien été reçu. Vous allez recevoir un reçu de Stripe, puis notre confirmation par email avec tous les détails de votre séjour.",p2:"Le code de la boîte à clés vous sera envoyé avant votre arrivée. En attendant, tout ce qu’il faut savoir est dans notre livret d’accueil.",b1:"Voir le livret d’accueil",b2:"Retour au site"},
-    en:{k:"Booking confirmed",t:"Thank you for your booking!",p1:"Your payment has been received. You will get a receipt from Stripe, then our confirmation by email with all the details of your stay.",p2:"The key box code will be sent to you before your arrival. In the meantime, everything you need to know is in our welcome book.",b1:"Open the welcome book",b2:"Back to the website"},
-    it:{k:"Prenotazione confermata",t:"Grazie per la vostra prenotazione!",p1:"Il pagamento è stato ricevuto. Riceverete una ricevuta da Stripe, poi la nostra conferma via email con tutti i dettagli del soggiorno.",p2:"Il codice della cassetta delle chiavi vi sarà inviato prima dell’arrivo. Nel frattempo, tutto ciò che serve sapere è nella nostra guida di benvenuto.",b1:"Apri la guida di benvenuto",b2:"Torna al sito"},
-    de:{k:"Buchung bestätigt",t:"Vielen Dank für Ihre Buchung!",p1:"Ihre Zahlung ist eingegangen. Sie erhalten eine Quittung von Stripe und danach unsere Bestätigung per E-Mail mit allen Details Ihres Aufenthalts.",p2:"Den Code der Schlüsselbox erhalten Sie vor Ihrer Ankunft. Alles Wissenswerte finden Sie schon jetzt in unserer Gästemappe.",b1:"Gästemappe öffnen",b2:"Zurück zur Website"},
-    hr:{k:"Rezervacija potvrđena",t:"Hvala na rezervaciji!",p1:"Vaša uplata je zaprimljena. Dobit ćete potvrdu od Stripea, a zatim našu potvrdu e-poštom sa svim detaljima boravka.",p2:"Šifru kutije za ključeve dobit ćete prije dolaska. U međuvremenu, sve što trebate znati nalazi se u našem vodiču za goste.",b1:"Otvori vodič za goste",b2:"Natrag na stranicu"}
+    fr:{g:"Réservé en direct : les frais de ménage vous sont offerts.",k:"Réservation confirmée",t:"Merci pour votre réservation !",p1:"Votre paiement a bien été reçu. Vous allez recevoir un reçu de Stripe, puis notre confirmation par email avec tous les détails de votre séjour.",p2:"Le code de la boîte à clés vous sera envoyé avant votre arrivée. En attendant, tout ce qu’il faut savoir est dans notre livret d’accueil.",b1:"Voir le livret d’accueil",b2:"Retour au site"},
+    en:{g:"Booked direct: your cleaning fee is on us.",k:"Booking confirmed",t:"Thank you for your booking!",p1:"Your payment has been received. You will get a receipt from Stripe, then our confirmation by email with all the details of your stay.",p2:"The key box code will be sent to you before your arrival. In the meantime, everything you need to know is in our welcome book.",b1:"Open the welcome book",b2:"Back to the website"},
+    it:{g:"Prenotato direttamente: le pulizie finali sono offerte.",k:"Prenotazione confermata",t:"Grazie per la vostra prenotazione!",p1:"Il pagamento è stato ricevuto. Riceverete una ricevuta da Stripe, poi la nostra conferma via email con tutti i dettagli del soggiorno.",p2:"Il codice della cassetta delle chiavi vi sarà inviato prima dell’arrivo. Nel frattempo, tutto ciò che serve sapere è nella nostra guida di benvenuto.",b1:"Apri la guida di benvenuto",b2:"Torna al sito"},
+    de:{g:"Direkt gebucht: Die Endreinigung schenken wir Ihnen.",k:"Buchung bestätigt",t:"Vielen Dank für Ihre Buchung!",p1:"Ihre Zahlung ist eingegangen. Sie erhalten eine Quittung von Stripe und danach unsere Bestätigung per E-Mail mit allen Details Ihres Aufenthalts.",p2:"Den Code der Schlüsselbox erhalten Sie vor Ihrer Ankunft. Alles Wissenswerte finden Sie schon jetzt in unserer Gästemappe.",b1:"Gästemappe öffnen",b2:"Zurück zur Website"},
+    hr:{g:"Rezervirano izravno: čišćenje je besplatno.",k:"Rezervacija potvrđena",t:"Hvala na rezervaciji!",p1:"Vaša uplata je zaprimljena. Dobit ćete potvrdu od Stripea, a zatim našu potvrdu e-poštom sa svim detaljima boravka.",p2:"Šifru kutije za ključeve dobit ćete prije dolaska. U međuvremenu, sve što trebate znati nalazi se u našem vodiču za goste.",b1:"Otvori vodič za goste",b2:"Natrag na stranicu"}
   };
   let saved=null;try{saved=localStorage.getItem('lt_lang')||localStorage.getItem('lt_guide_lang')}catch(e){}
   const q=new URLSearchParams(location.search).get('lang');

@@ -16,6 +16,7 @@ Les QR codes des tables ajoutent seulement le numéro de l’appartement à la f
 
 - **Aujourd’hui, en mode demande de réservation** : Thierry répond à chaque demande avec le premier message et un lien de paiement Stripe (voir la fiche « Encaisser les réservations en direct avec Stripe »). Après le paiement, Stripe renvoie le client vers https://lesterrasses-lumbarda.com/merci.html, puis Thierry envoie le message de confirmation. Sur Airbnb, les deux messages peuvent déjà être programmés dans les outils de messagerie de l’hôte. Sur Booking.com, ils peuvent être enregistrés comme modèles de messages.
 - **À partir de mars, avec Nowistay** : créer deux messages automatiques, l’un déclenché à la confirmation, l’autre 7 jours avant l’arrivée, et remplacer les crochets par les variables du logiciel (prénom, dates, logement).
+- Dans Stripe, donner au lien de paiement un nom qui rappelle le cadeau, par exemple « Acompte séjour Appartement 2, du 12 au 19 juillet (frais de ménage offerts) ». Le voyageur le voit sur la page de paiement et sur son reçu.
 - Les mentions entre crochets sont à remplacer : `[Prénom]`, `[date d’arrivée]`, `[date de départ]`, `[numéro]`.
 - Les horaires indiqués sont ceux du livret : arrivée à partir de 16 h, départ avant 11 h.
 - Boîte à clés : sur le côté de la porte de chaque appartement, code fixe. Airbnb transmet le code automatiquement. Pour Booking.com et les réservations en direct, Thierry l’envoie lui-même avant l’arrivée. Ne jamais écrire le code dans le livret ni dans ce fichier : ils sont publics.
@@ -32,7 +33,12 @@ Bonjour [Prénom],
 
 Merci pour votre demande ! L’appartement [numéro] est bien disponible du [date d’arrivée] au [date de départ].
 
-Le prix de votre séjour est de [montant] €, frais de ménage offerts. Pour confirmer la réservation, il vous suffit de régler l’acompte de [montant de l’acompte] € par ce lien de paiement sécurisé :
+Voici le détail de votre séjour :
+- [nombre] nuits : [montant] €
+- Frais de ménage : offerts (au lieu de 15 €), parce que vous réservez en direct
+- Total : [montant] €
+
+Pour confirmer la réservation, il vous suffit de régler l’acompte de [montant de l’acompte] € par ce lien de paiement sécurisé :
 [lien de paiement Stripe]
 
 Le solde sera à régler 30 jours avant votre arrivée. L’annulation est gratuite jusqu’à 30 jours avant l’arrivée. Nos conditions complètes : https://lesterrasses-lumbarda.com/cgv.html
@@ -88,7 +94,12 @@ Hello [First name],
 
 Thank you for your request! Apartment [number] is available from [arrival date] to [departure date].
 
-The price of your stay is €[amount], with no cleaning fee. To confirm the booking, simply pay the €[deposit amount] deposit through this secure payment link:
+Here is the breakdown of your stay:
+- [number] nights: €[amount]
+- Cleaning fee: free (instead of €15), because you booked direct
+- Total: €[amount]
+
+To confirm the booking, simply pay the €[deposit amount] deposit through this secure payment link:
 [Stripe payment link]
 
 The balance is due 30 days before your arrival. Cancellation is free up to 30 days before arrival. Our full terms (in French): https://lesterrasses-lumbarda.com/cgv.html
@@ -144,7 +155,12 @@ Buongiorno [Nome],
 
 grazie per la richiesta! L’appartamento [numero] è disponibile dal [data di arrivo] al [data di partenza].
 
-Il prezzo del soggiorno è di [importo] €, pulizie finali offerte. Per confermare la prenotazione basta versare l’acconto di [importo dell’acconto] € tramite questo link di pagamento sicuro:
+Ecco il dettaglio del soggiorno:
+- [numero] notti: [importo] €
+- Pulizie finali: offerte (invece di 15 €), perché avete prenotato direttamente
+- Totale: [importo] €
+
+Per confermare la prenotazione basta versare l’acconto di [importo dell’acconto] € tramite questo link di pagamento sicuro:
 [link di pagamento Stripe]
 
 Il saldo è da versare 30 giorni prima dell’arrivo. La cancellazione è gratuita fino a 30 giorni prima dell’arrivo. Le nostre condizioni complete (in francese): https://lesterrasses-lumbarda.com/cgv.html
@@ -200,7 +216,12 @@ Hallo [Vorname],
 
 vielen Dank für Ihre Anfrage! Das Apartment [Nummer] ist vom [Anreisedatum] bis [Abreisedatum] verfügbar.
 
-Der Preis Ihres Aufenthalts beträgt [Betrag] €, ohne Reinigungsgebühr. Um die Buchung zu bestätigen, zahlen Sie einfach die Anzahlung von [Anzahlungsbetrag] € über diesen sicheren Zahlungslink:
+Hier die Aufstellung Ihres Aufenthalts:
+- [Anzahl] Nächte: [Betrag] €
+- Endreinigung: gratis (statt 15 €), weil Sie direkt gebucht haben
+- Gesamt: [Betrag] €
+
+Um die Buchung zu bestätigen, zahlen Sie einfach die Anzahlung von [Anzahlungsbetrag] € über diesen sicheren Zahlungslink:
 [Stripe-Zahlungslink]
 
 Der Restbetrag ist 30 Tage vor Ihrer Anreise fällig. Die Stornierung ist bis 30 Tage vor Anreise kostenlos. Unsere vollständigen Bedingungen (auf Französisch): https://lesterrasses-lumbarda.com/cgv.html
@@ -256,7 +277,12 @@ Dobar dan [Ime],
 
 hvala na upitu! Apartman [broj] je slobodan od [datum dolaska] do [datum odlaska].
 
-Cijena vašeg boravka je [iznos] €, bez naknade za čišćenje. Za potvrdu rezervacije dovoljno je uplatiti predujam od [iznos predujma] € putem ove sigurne poveznice za plaćanje:
+Pregled vašeg boravka:
+- [broj] noći: [iznos] €
+- Čišćenje: besplatno (umjesto 15 €), jer ste rezervirali izravno
+- Ukupno: [iznos] €
+
+Za potvrdu rezervacije dovoljno je uplatiti predujam od [iznos predujma] € putem ove sigurne poveznice za plaćanje:
 [Stripe poveznica za plaćanje]
 
 Ostatak se plaća 30 dana prije dolaska. Otkazivanje je besplatno do 30 dana prije dolaska. Naši potpuni uvjeti (na francuskom): https://lesterrasses-lumbarda.com/cgv.html

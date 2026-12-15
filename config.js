@@ -35,6 +35,12 @@ window.LT_CONFIG = {
   /* Règles affichées dans le calendrier du site */
   maxGuests: 2,   // personnes maximum par appartement
   minNights: 2,   // nombre de nuits minimum si une date n'est dans aucune période ci-dessous
+  maxDaysAhead: 365, // réservation possible jusqu'à 12 mois à l'avance : au-delà, Airbnb n'exporte plus son calendrier
+
+  /* Frais de ménage demandés sur Airbnb et Booking. Sur le site, ils sont offerts :
+     le récapitulatif de réservation affiche ce montant barré, avec la mention « Offerts ».
+     Mettre 0 pour n'afficher que « Offerts ». */
+  cleaningFee: 15,
 
   /* =============================================================
      GRILLE TARIFAIRE — la seule chose à modifier pour changer les prix
