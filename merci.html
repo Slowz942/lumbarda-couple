@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merci | Les Terrasses de Lumbarda</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#111 url('/images/hero.jpg') center/cover no-repeat;color:#fff;font-family:'Inter',system-ui,sans-serif;font-weight:300;text-align:center;padding:24px;position:relative}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.82))}
+.box{position:relative;max-width:560px}
+.logo{width:76px;height:76px;background:#C9A96E;-webkit-mask:url('/images/logo-lt.svg') center/contain no-repeat;mask:url('/images/logo-lt.svg') center/contain no-repeat;margin:0 auto 26px}
+.k{font-size:.72rem;letter-spacing:4px;color:#C9A96E;text-transform:uppercase;margin-bottom:14px}
+h1{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(2rem,6vw,3rem);line-height:1.15;margin-bottom:18px}
+p{color:rgba(255,255,255,.78);font-size:1rem;line-height:1.7;margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+a.b{display:inline-block;padding:14px 28px;border-radius:50px;text-decoration:none;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;font-weight:500}
+a.g{background:#C9A96E;color:#fff}a.g:hover{background:#b8944f}
+a.o{border:1px solid rgba(255,255,255,.4);color:#fff}a.o:hover{border-color:#C9A96E;color:#C9A96E}
+.langs{margin-top:34px;font-size:.78rem;letter-spacing:2px}
+.langs a{color:rgba(255,255,255,.55);text-decoration:none;margin:0 6px}
+.langs a.on{color:#C9A96E}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo"></div>
+  <p class="k" id="k">Réservation confirmée</p>
+  <h1 id="t">Merci pour votre réservation !</h1>
+  <p id="p1">Votre paiement a bien été reçu. Vous allez recevoir un reçu de Stripe, puis notre confirmation par email avec tous les détails de votre séjour.</p>
+  <p id="p2">Le code de la boîte à clés vous sera envoyé avant votre arrivée. En attendant, tout ce qu’il faut savoir est dans notre livret d’accueil.</p>
+  <div class="btns">
+    <a class="b g" id="b1" href="/livret-accueil/">Voir le livret d’accueil</a>
+    <a class="b o" id="b2" href="/">Retour au site</a>
+  </div>
+  <div class="langs" id="langs"></div>
+</div>
+<script>
+{
+  const T={
+    fr:{k:"Réservation confirmée",t:"Merci pour votre réservation !",p1:"Votre paiement a bien été reçu. Vous allez recevoir un reçu de Stripe, puis notre confirmation par email avec tous les détails de votre séjour.",p2:"Le code de la boîte à clés vous sera envoyé avant votre arrivée. En attendant, tout ce qu’il faut savoir est dans notre livret d’accueil.",b1:"Voir le livret d’accueil",b2:"Retour au site"},
+    en:{k:"Booking confirmed",t:"Thank you for your booking!",p1:"Your payment has been received. You will get a receipt from Stripe, then our confirmation by email with all the details of your stay.",p2:"The key box code will be sent to you before your arrival. In the meantime, everything you need to know is in our welcome book.",b1:"Open the welcome book",b2:"Back to the website"},
+    it:{k:"Prenotazione confermata",t:"Grazie per la vostra prenotazione!",p1:"Il pagamento è stato ricevuto. Riceverete una ricevuta da Stripe, poi la nostra conferma via email con tutti i dettagli del soggiorno.",p2:"Il codice della cassetta delle chiavi vi sarà inviato prima dell’arrivo. Nel frattempo, tutto ciò che serve sapere è nella nostra guida di benvenuto.",b1:"Apri la guida di benvenuto",b2:"Torna al sito"},
+    de:{k:"Buchung bestätigt",t:"Vielen Dank für Ihre Buchung!",p1:"Ihre Zahlung ist eingegangen. Sie erhalten eine Quittung von Stripe und danach unsere Bestätigung per E-Mail mit allen Details Ihres Aufenthalts.",p2:"Den Code der Schlüsselbox erhalten Sie vor Ihrer Ankunft. Alles Wissenswerte finden Sie schon jetzt in unserer Gästemappe.",b1:"Gästemappe öffnen",b2:"Zurück zur Website"},
+    hr:{k:"Rezervacija potvrđena",t:"Hvala na rezervaciji!",p1:"Vaša uplata je zaprimljena. Dobit ćete potvrdu od Stripea, a zatim našu potvrdu e-poštom sa svim detaljima boravka.",p2:"Šifru kutije za ključeve dobit ćete prije dolaska. U međuvremenu, sve što trebate znati nalazi se u našem vodiču za goste.",b1:"Otvori vodič za goste",b2:"Natrag na stranicu"}
+  };
+  let saved=null;try{saved=localStorage.getItem('lt_lang')||localStorage.getItem('lt_guide_lang')}catch(e){}
+  const q=new URLSearchParams(location.search).get('lang');
+  const nav=(navigator.languages||[navigator.language||'']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>T[x]);
+  const set=l=>{const d=T[l]||T.fr;document.documentElement.lang=l;for(const k in d){const el=document.getElementById(k);if(el)el.textContent=d[k]}
+    document.getElementById('langs').innerHTML=Object.keys(T).map(x=>'<a href="?lang='+x+'"'+(x===l?' class="on"':'')+'>'+x.toUpperCase()+'</a>').join('');};
+  set(T[q]?q:T[saved]?saved:nav||'fr');
+}
+</script>
+</body>
+</html>

@@ -41,28 +41,27 @@ window.LT_CONFIG = {
      =============================================================
      Une ligne par période (dates au format "MM-JJ", du ... au ... inclus).
        price     : prix par nuit EN DIRECT sur ce site (en euros)
-       platform  : prix par nuit sur Booking.com / Airbnb (affiché barré, pour montrer l'économie)
+       platform  : tarif de base des plateformes, pour mémoire (n'est plus affiché sur le site)
        minNights : nombre de nuits minimum, selon la date d'arrivée
-       cancel    : conditions d'annulation
-                   "moderate" = annulation gratuite jusqu'à 5 jours avant l'arrivée
-                   "limited"  = annulation gratuite jusqu'à 14 jours avant l'arrivée
-                   "firm"     = annulation gratuite jusqu'à 30 jours avant l'arrivée
+       cancel    : conditions d'annulation, "firm" (ferme) pour toutes les périodes, comme sur Airbnb :
+                   remboursement intégral jusqu'à 30 jours avant l'arrivée, 50 % entre 30 et 7 jours,
+                   rien à moins de 7 jours (détail dans cgv.html, rubrique 5)
      Le tableau « Tarifs » du site, le calendrier de réservation et
      l'estimation du prix utilisent automatiquement ces lignes.
      ============================================================= */
   rates: [
-    { from: "01-01", to: "03-31", price:  89, platform:  99, minNights: 2, cancel: "moderate" },
-    { from: "04-01", to: "04-30", price:  98, platform: 109, minNights: 2, cancel: "moderate" },
-    { from: "05-01", to: "05-31", price: 107, platform: 119, minNights: 3, cancel: "limited"  },
-    { from: "06-01", to: "06-18", price: 125, platform: 139, minNights: 3, cancel: "limited"  },
+    { from: "01-01", to: "03-31", price:  89, platform:  99, minNights: 2, cancel: "firm"     },
+    { from: "04-01", to: "04-30", price:  98, platform: 109, minNights: 2, cancel: "firm"     },
+    { from: "05-01", to: "05-31", price: 107, platform: 119, minNights: 3, cancel: "firm"     },
+    { from: "06-01", to: "06-18", price: 125, platform: 139, minNights: 3, cancel: "firm"     },
     { from: "06-19", to: "06-30", price: 143, platform: 159, minNights: 3, cancel: "firm"     },
     { from: "07-01", to: "07-16", price: 161, platform: 179, minNights: 5, cancel: "firm"     },
     { from: "07-17", to: "08-13", price: 179, platform: 199, minNights: 7, cancel: "firm"     },
     { from: "08-14", to: "08-31", price: 161, platform: 179, minNights: 5, cancel: "firm"     },
-    { from: "09-01", to: "09-17", price: 143, platform: 159, minNights: 5, cancel: "limited"  },
-    { from: "09-18", to: "09-30", price: 125, platform: 139, minNights: 3, cancel: "limited"  },
-    { from: "10-01", to: "10-31", price: 107, platform: 119, minNights: 2, cancel: "moderate" },
-    { from: "11-01", to: "12-31", price:  89, platform:  99, minNights: 2, cancel: "moderate" }
+    { from: "09-01", to: "09-17", price: 143, platform: 159, minNights: 5, cancel: "firm"     },
+    { from: "09-18", to: "09-30", price: 125, platform: 139, minNights: 3, cancel: "firm"     },
+    { from: "10-01", to: "10-31", price: 107, platform: 119, minNights: 2, cancel: "firm"     },
+    { from: "11-01", to: "12-31", price:  89, platform:  99, minNights: 2, cancel: "firm"     }
   ],
 
   /* Dates particulières : elles passent avant la grille ci-dessus */

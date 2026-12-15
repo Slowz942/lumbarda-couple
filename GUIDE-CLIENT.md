@@ -53,6 +53,14 @@ Ensuite, une mise en ligne suffit pour activer la synchronisation.
 
 Limite : ces calendriers se mettent à jour avec quelques heures de décalage. Le risque de double réservation est faible mais pas nul. Il disparaît avec Nowistay, prévu en mars.
 
+### Encaisser une réservation, en attendant Nowistay
+
+Les paiements passent par Stripe, avec un lien de paiement créé pour chaque réservation. La fiche pas à pas « Encaisser les réservations en direct avec Stripe » explique tout : ouverture du compte, création du lien, acompte de 30 % puis solde 30 jours avant l’arrivée, remboursement en cas d’annulation. Après le paiement, Stripe renvoie le client vers la page https://lesterrasses-lumbarda.com/merci.html, qui le remercie et lui donne le lien du livret d’accueil.
+
+Ton RIB ne va jamais sur le site : tu le saisis toi-même dans Stripe. Ne communique jamais ton mot de passe Stripe ; pour te faire aider, invite la personne depuis Stripe, Paramètres, puis Équipe.
+
+Les conditions d’annulation du site sont fermes, comme sur Airbnb : remboursement intégral jusqu’à 30 jours avant l’arrivée, 50 % entre 30 et 7 jours, rien à moins de 7 jours. Le détail est dans `cgv.html`, rubrique 5.
+
 ## 3. Dans 2–3 mois : passer à Smoobu (zéro doublon, paiement en ligne)
 
 Smoobu est un « channel manager » : un seul calendrier relié officiellement à Booking.com, Airbnb et ton site. Dès qu’une nuit est vendue quelque part, elle est bloquée partout, en temps réel, et le client paie par carte au moment de réserver. Le site est **déjà prêt** pour ça : il suffira de créer le compte Smoobu, de connecter Booking et Airbnb, puis de coller un lien dans un fichier (procédure pas à pas dans le dossier 08). Compte une heure.

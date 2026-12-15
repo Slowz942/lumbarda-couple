@@ -1,8 +1,9 @@
 # Messages automatiques aux voyageurs
 
-Deux messages, en 5 langues, qui renvoient tous vers le livret d’accueil :
+Trois messages, en 5 langues :
 
-- **À la confirmation de la réservation**
+- **Réponse à une demande** : disponibilité, prix et lien de paiement Stripe
+- **À la confirmation de la réservation**, une fois l’acompte reçu
 - **7 jours avant l’arrivée**
 
 Le lien est toujours le même, dans les emails comme sur les QR codes posés sur les tables :
@@ -13,7 +14,7 @@ Les QR codes des tables ajoutent seulement le numéro de l’appartement à la f
 
 ## Comment les utiliser
 
-- **Aujourd’hui, en mode demande de réservation** : Thierry copie le message de confirmation dans sa réponse au client, en remplaçant les crochets. Sur Airbnb, les deux messages peuvent déjà être programmés dans les outils de messagerie de l’hôte. Sur Booking.com, ils peuvent être enregistrés comme modèles de messages.
+- **Aujourd’hui, en mode demande de réservation** : Thierry répond à chaque demande avec le premier message et un lien de paiement Stripe (voir la fiche « Encaisser les réservations en direct avec Stripe »). Après le paiement, Stripe renvoie le client vers https://lesterrasses-lumbarda.com/merci.html, puis Thierry envoie le message de confirmation. Sur Airbnb, les deux messages peuvent déjà être programmés dans les outils de messagerie de l’hôte. Sur Booking.com, ils peuvent être enregistrés comme modèles de messages.
 - **À partir de mars, avec Nowistay** : créer deux messages automatiques, l’un déclenché à la confirmation, l’autre 7 jours avant l’arrivée, et remplacer les crochets par les variables du logiciel (prénom, dates, logement).
 - Les mentions entre crochets sont à remplacer : `[Prénom]`, `[date d’arrivée]`, `[date de départ]`, `[numéro]`.
 - Les horaires indiqués sont ceux du livret : arrivée à partir de 16 h, départ avant 11 h.
@@ -22,6 +23,22 @@ Les QR codes des tables ajoutent seulement le numéro de l’appartement à la f
 ---
 
 ## Français
+
+### Réponse à une demande : disponibilité et paiement
+
+**Objet :** Votre séjour aux Terrasses de Lumbarda : disponibilité confirmée
+
+Bonjour [Prénom],
+
+Merci pour votre demande ! L’appartement [numéro] est bien disponible du [date d’arrivée] au [date de départ].
+
+Le prix de votre séjour est de [montant] €, frais de ménage offerts. Pour confirmer la réservation, il vous suffit de régler l’acompte de [montant de l’acompte] € par ce lien de paiement sécurisé :
+[lien de paiement Stripe]
+
+Le solde sera à régler 30 jours avant votre arrivée. L’annulation est gratuite jusqu’à 30 jours avant l’arrivée. Nos conditions complètes : https://lesterrasses-lumbarda.com/cgv.html
+
+Nous restons à votre disposition pour toute question.
+Thierry, Les Terrasses de Lumbarda
 
 ### Confirmation de réservation
 
@@ -63,6 +80,22 @@ Thierry, Les Terrasses de Lumbarda
 
 ## English
 
+### Reply to a request: availability and payment
+
+**Subject:** Your stay at Les Terrasses de Lumbarda: availability confirmed
+
+Hello [First name],
+
+Thank you for your request! Apartment [number] is available from [arrival date] to [departure date].
+
+The price of your stay is €[amount], with no cleaning fee. To confirm the booking, simply pay the €[deposit amount] deposit through this secure payment link:
+[Stripe payment link]
+
+The balance is due 30 days before your arrival. Cancellation is free up to 30 days before arrival. Our full terms (in French): https://lesterrasses-lumbarda.com/cgv.html
+
+Feel free to contact us with any question.
+Thierry, Les Terrasses de Lumbarda
+
 ### Booking confirmation
 
 **Subject:** Your stay at Les Terrasses de Lumbarda is confirmed
@@ -102,6 +135,22 @@ Thierry, Les Terrasses de Lumbarda
 ---
 
 ## Italiano
+
+### Risposta a una richiesta: disponibilità e pagamento
+
+**Oggetto:** Il vostro soggiorno a Les Terrasses de Lumbarda: disponibilità confermata
+
+Buongiorno [Nome],
+
+grazie per la richiesta! L’appartamento [numero] è disponibile dal [data di arrivo] al [data di partenza].
+
+Il prezzo del soggiorno è di [importo] €, pulizie finali offerte. Per confermare la prenotazione basta versare l’acconto di [importo dell’acconto] € tramite questo link di pagamento sicuro:
+[link di pagamento Stripe]
+
+Il saldo è da versare 30 giorni prima dell’arrivo. La cancellazione è gratuita fino a 30 giorni prima dell’arrivo. Le nostre condizioni complete (in francese): https://lesterrasses-lumbarda.com/cgv.html
+
+Restiamo a disposizione per qualsiasi domanda.
+Thierry, Les Terrasses de Lumbarda
 
 ### Conferma della prenotazione
 
@@ -143,6 +192,22 @@ Thierry, Les Terrasses de Lumbarda
 
 ## Deutsch
 
+### Antwort auf eine Anfrage: Verfügbarkeit und Zahlung
+
+**Betreff:** Ihr Aufenthalt in Les Terrasses de Lumbarda: Verfügbarkeit bestätigt
+
+Hallo [Vorname],
+
+vielen Dank für Ihre Anfrage! Das Apartment [Nummer] ist vom [Anreisedatum] bis [Abreisedatum] verfügbar.
+
+Der Preis Ihres Aufenthalts beträgt [Betrag] €, ohne Reinigungsgebühr. Um die Buchung zu bestätigen, zahlen Sie einfach die Anzahlung von [Anzahlungsbetrag] € über diesen sicheren Zahlungslink:
+[Stripe-Zahlungslink]
+
+Der Restbetrag ist 30 Tage vor Ihrer Anreise fällig. Die Stornierung ist bis 30 Tage vor Anreise kostenlos. Unsere vollständigen Bedingungen (auf Französisch): https://lesterrasses-lumbarda.com/cgv.html
+
+Bei Fragen sind wir gerne für Sie da.
+Thierry, Les Terrasses de Lumbarda
+
 ### Buchungsbestätigung
 
 **Betreff:** Ihr Aufenthalt in Les Terrasses de Lumbarda ist bestätigt
@@ -182,6 +247,22 @@ Thierry, Les Terrasses de Lumbarda
 ---
 
 ## Hrvatski
+
+### Odgovor na upit: dostupnost i plaćanje
+
+**Predmet:** Vaš boravak u Les Terrasses de Lumbarda: dostupnost potvrđena
+
+Dobar dan [Ime],
+
+hvala na upitu! Apartman [broj] je slobodan od [datum dolaska] do [datum odlaska].
+
+Cijena vašeg boravka je [iznos] €, bez naknade za čišćenje. Za potvrdu rezervacije dovoljno je uplatiti predujam od [iznos predujma] € putem ove sigurne poveznice za plaćanje:
+[Stripe poveznica za plaćanje]
+
+Ostatak se plaća 30 dana prije dolaska. Otkazivanje je besplatno do 30 dana prije dolaska. Naši potpuni uvjeti (na francuskom): https://lesterrasses-lumbarda.com/cgv.html
+
+Stojimo vam na raspolaganju za sva pitanja.
+Thierry, Les Terrasses de Lumbarda
 
 ### Potvrda rezervacije
 
