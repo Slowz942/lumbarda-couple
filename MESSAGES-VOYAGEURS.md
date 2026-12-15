@@ -17,6 +17,7 @@ Les QR codes des tables ajoutent seulement le numéro de l’appartement à la f
 - **À partir de mars, avec Nowistay** : créer deux messages automatiques, l’un déclenché à la confirmation, l’autre 7 jours avant l’arrivée, et remplacer les crochets par les variables du logiciel (prénom, dates, logement).
 - Les mentions entre crochets sont à remplacer : `[Prénom]`, `[date d’arrivée]`, `[date de départ]`, `[numéro]`.
 - Les horaires indiqués sont ceux du livret : arrivée à partir de 16 h, départ avant 11 h.
+- Boîte à clés : sur le côté de la porte de chaque appartement, code fixe. Airbnb transmet le code automatiquement. Pour Booking.com et les réservations en direct, Thierry l’envoie lui-même avant l’arrivée. Ne jamais écrire le code dans le livret ni dans ce fichier : ils sont publics.
 
 ---
 

@@ -95,6 +95,11 @@ body.in-section #homeTop{display:inline-flex}
 .fig{margin:12px auto;text-align:center}.fig img{width:150px;max-width:60%;border-radius:10px;border:1px solid var(--border)}.fig figcaption{font-size:.78rem;color:var(--gray);margin-top:6px}
 .fig.wide{margin:14px 0}.fig.wide img{width:100%;max-width:100%;border-radius:12px;border:0}
 .small{font-size:.8rem;color:var(--gray-light);margin-top:8px}
+.place{color:var(--gold-dark);font-weight:500;text-decoration:underline;text-decoration-color:rgba(184,148,79,.35);text-underline-offset:3px}
+.place svg.pin{width:15px;height:15px;margin-left:4px;vertical-align:-2px}
+.maplink{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:4px;border-radius:50%;background:rgba(201,169,110,.15);color:var(--gold-dark);vertical-align:middle}
+.maplink svg.pin{width:15px;height:15px}
+.emergency .place{color:var(--gold)}
 .emergency .card{background:#1a1a1a;color:#fff;border:none}
 .emergency .body p,.emergency .body li,.emergency .body h3{color:#fff}
 .emergency .kv{background:rgba(255,255,255,.06)}
@@ -213,7 +218,12 @@ function val(k){
   if(k==='APT')return APT||'';
   return GUIDE_CONFIG[k];
 }
-function fill(s){return String(s).replace(/\{(\w+)\}/g,function(_,k){var v=val(k);return (v!==undefined&&v!=='')?v:'<em style="color:#b00">[…]</em>'})}
+function mapUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var PIN='<svg class="i pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+function fill(s){return String(s)
+  .replace(/\{MAP:([^}]+)\}/g,function(_,q){return '<a class="maplink" href="'+mapUrl(q)+'" target="_blank" rel="noopener" aria-label="Google Maps">'+PIN+'</a>'})
+  .replace(/\{(\w+)\}/g,function(_,k){var v=val(k);if(v===undefined||v==='')return '<em style="color:#b00">[…]</em>';var q=(GUIDE_CONFIG.MAPS||{})[k];return q?'<a class="place" href="'+mapUrl(q)+'" target="_blank" rel="noopener">'+esc(v)+PIN+'</a>':v})}
 function plain(s){var d=document.createElement('div');d.innerHTML=fill(s);return d.textContent}
 function cover(){var c=GUIDE_CONFIG.COVER||{};return (APT&&c[APT])||c[0]||''}
 function T(){return GUIDE_TEXT[LANG]||GUIDE_TEXT.fr}
