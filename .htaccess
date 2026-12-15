@@ -22,7 +22,7 @@ RewriteRule ^livret-accueil/([a-z0-9-]+)/?$ /livret-accueil/index.html [L]
 Options -Indexes
 
 # ---- Bloquer les fichiers sensibles ----
-<FilesMatch "^(\.htaccess|\.htpasswd|\.git.*|\.env|.*\.md|.*\.lock|.*\.yml|.*\.yaml)$">
+<FilesMatch "^(\.htaccess|\.htpasswd|\.ovhconfig|\.git.*|\.env|.*\.md|.*\.lock|.*\.yml|.*\.yaml)$">
   Require all denied
 </FilesMatch>
 <FilesMatch "^availability-(config\.php|links\.json)$">
