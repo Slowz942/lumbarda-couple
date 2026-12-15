@@ -224,7 +224,7 @@ function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&am
 var PIN='<svg class="i pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 function fill(s){return String(s)
   .replace(/\{MAP:([^}]+)\}/g,function(_,q){return '<a class="maplink" href="'+mapUrl(q)+'" target="_blank" rel="noopener" aria-label="Google Maps">'+PIN+'</a>'})
-  .replace(/\{(\w+)\}/g,function(_,k){var v=val(k);if(v===undefined||v==='')return '<em style="color:#b00">[…]</em>';var q=(GUIDE_CONFIG.MAPS||{})[k];return q?'<a class="place" href="'+mapUrl(q)+'" target="_blank" rel="noopener">'+esc(v)+PIN+'</a>':v})}
+  .replace(/\{(\w+)\}/g,function(_,k){var v=val(k);if(v===undefined||v==='')return /^(localhost|127\.)/.test(location.hostname)?'<em style="color:#b00">[…]</em>':'';var q=(GUIDE_CONFIG.MAPS||{})[k];return q?'<a class="place" href="'+mapUrl(q)+'" target="_blank" rel="noopener">'+esc(v)+PIN+'</a>':v})}
 function plain(s){var d=document.createElement('div');d.innerHTML=fill(s);return d.textContent}
 function cover(){var c=GUIDE_CONFIG.COVER||{};return (APT&&c[APT])||c[0]||''}
 function T(){return GUIDE_TEXT[LANG]||GUIDE_TEXT.fr}
