@@ -35,7 +35,7 @@ Merci pour votre demande ! L’appartement [numéro] est bien disponible du [dat
 
 Voici le détail de votre séjour :
 - [nombre] nuits : [montant] €
-- Frais de ménage : offerts (au lieu de 15 €), parce que vous réservez en direct
+- Frais de ménage : offerts, parce que vous réservez en direct
 - Total : [montant] €
 
 Pour confirmer la réservation, il vous suffit de régler l’acompte de [montant de l’acompte] € par ce lien de paiement sécurisé :
@@ -96,7 +96,7 @@ Thank you for your request! Apartment [number] is available from [arrival date] 
 
 Here is the breakdown of your stay:
 - [number] nights: €[amount]
-- Cleaning fee: free (instead of €15), because you booked direct
+- Cleaning fee: free, because you booked direct
 - Total: €[amount]
 
 To confirm the booking, simply pay the €[deposit amount] deposit through this secure payment link:
@@ -157,7 +157,7 @@ grazie per la richiesta! L’appartamento [numero] è disponibile dal [data di a
 
 Ecco il dettaglio del soggiorno:
 - [numero] notti: [importo] €
-- Pulizie finali: offerte (invece di 15 €), perché avete prenotato direttamente
+- Pulizie finali: offerte, perché avete prenotato direttamente
 - Totale: [importo] €
 
 Per confermare la prenotazione basta versare l’acconto di [importo dell’acconto] € tramite questo link di pagamento sicuro:
@@ -218,7 +218,7 @@ vielen Dank für Ihre Anfrage! Das Apartment [Nummer] ist vom [Anreisedatum] bis
 
 Hier die Aufstellung Ihres Aufenthalts:
 - [Anzahl] Nächte: [Betrag] €
-- Endreinigung: gratis (statt 15 €), weil Sie direkt gebucht haben
+- Endreinigung: gratis, weil Sie direkt gebucht haben
 - Gesamt: [Betrag] €
 
 Um die Buchung zu bestätigen, zahlen Sie einfach die Anzahlung von [Anzahlungsbetrag] € über diesen sicheren Zahlungslink:
@@ -279,7 +279,7 @@ hvala na upitu! Apartman [broj] je slobodan od [datum dolaska] do [datum odlaska
 
 Pregled vašeg boravka:
 - [broj] noći: [iznos] €
-- Čišćenje: besplatno (umjesto 15 €), jer ste rezervirali izravno
+- Čišćenje: besplatno, jer ste rezervirali izravno
 - Ukupno: [iznos] €
 
 Za potvrdu rezervacije dovoljno je uplatiti predujam od [iznos predujma] € putem ove sigurne poveznice za plaćanje:

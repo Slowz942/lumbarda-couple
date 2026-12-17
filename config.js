@@ -37,10 +37,10 @@ window.LT_CONFIG = {
   minNights: 2,   // nombre de nuits minimum si une date n'est dans aucune période ci-dessous
   maxDaysAhead: 365, // réservation possible jusqu'à 12 mois à l'avance : au-delà, Airbnb n'exporte plus son calendrier
 
-  /* Frais de ménage demandés sur Airbnb et Booking. Sur le site, ils sont offerts :
-     le récapitulatif de réservation affiche ce montant barré, avec la mention « Offerts ».
-     Mettre 0 pour n'afficher que « Offerts ». */
-  cleaningFee: 15,
+  /* Frais de ménage : offerts sur le site. Le récapitulatif affiche « Frais de ménage : Offerts »,
+     sans montant : c'est toute la prestation de ménage qui est offerte (décision de Thierry, 17/12/2026).
+     Mettre un montant ici l'afficherait barré : à ne pas faire. */
+  cleaningFee: 0,
 
   /* =============================================================
      GRILLE TARIFAIRE — la seule chose à modifier pour changer les prix
@@ -76,12 +76,9 @@ window.LT_CONFIG = {
       label: { fr: "24 et 31 décembre", en: "24 and 31 December", it: "24 e 31 dicembre", de: "24. und 31. Dezember", hr: "24. i 31. prosinca" } }
   ],
 
-  /* Dernière minute : réduction sur les dates encore libres, selon le nombre de jours avant l'arrivée.
-     Appliquée automatiquement à l'estimation affichée dans le calendrier. */
-  lastMinute: [
-    { daysBefore: 3, discount: 15 },   // à 3 jours ou moins de l'arrivée : -15 %
-    { daysBefore: 7, discount: 10 }    // à 7 jours ou moins de l'arrivée : -10 %
-  ],
+  /* Dernière minute : pas de remise sur les réservations en direct (retirée du contrat par Thierry le 17/12/2026).
+     Pour en remettre une : [ { daysBefore: 7, discount: 10 } ] = -10 % à 7 jours ou moins de l'arrivée. */
+  lastMinute: [],
 
   /* -------- URL GÉNÉRALE (page listant tous les appartements) --------
      SMOOBU : Réglages > Moteur de réservation > "Lien de la page de réservation"

@@ -30,6 +30,8 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .ib{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:20px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:.74rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ib svg.i{width:18px;height:18px}
 #homeTop{display:none;padding-left:8px}
+#siteTop{padding-left:8px}
+body.in-section #siteTop{display:none}
 .langpill{position:relative;display:inline-flex;align-items:center;height:36px;padding:0 10px 0 12px;border-radius:20px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .langpill select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:#fff;font-size:.78rem;letter-spacing:1px;padding-right:16px;cursor:pointer;outline:none;font-family:inherit}
 .langpill select option{color:#111}
@@ -146,6 +148,7 @@ footer a{color:var(--gray)}
   <img id="coverImg" alt="">
   <div class="shade"></div>
   <div class="bar">
+    <a class="ib" id="siteTop" href="/"></a>
     <a class="ib" id="homeTop" href="/livret-accueil/" data-nav></a>
     <div class="sp"></div>
     <button class="ib" id="pdfBtn" type="button"></button>
@@ -179,7 +182,7 @@ footer a{color:var(--gray)}
 </div>
 <a class="fab" id="fab" href="#" aria-label="WhatsApp"></a>
 
-<script src="/livret-accueil/guide-config.js?v=20261216"></script>
+<script src="/livret-accueil/guide-config.js?v=20261217"></script>
 <script>
 /* Adresse de chaque page : lesterrasses-lumbarda.com/livret-accueil/<slug> */
 var BASE='/livret-accueil/';
@@ -241,6 +244,7 @@ function build(lang){
   $('chooseLang').textContent=ui.choose_lang||'';
   $('pdfBtn').innerHTML=svg('print')+'<span>'+ui.pdf+'</span>';
   $('homeTop').innerHTML=svg('back')+'<span>'+ui.home+'</span>';
+  $('siteTop').innerHTML=svg('back')+'<span>'+(ui.site||'Site')+'</span>';$('siteTop').href=GUIDE_CONFIG.SITE_URL||'/';
   $('fab').innerHTML=svg('wa');$('fab').href='https://wa.me/'+GUIDE_CONFIG.HOST_WHATSAPP;
   var list='',secs='';
   d.sections.forEach(function(s,i){

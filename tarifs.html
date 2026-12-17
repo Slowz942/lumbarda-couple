@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarifs | Les Terrasses de Lumbarda</title>
+<meta name="description" content="Tarifs des Terrasses de Lumbarda à Korčula : prix par nuit selon la saison, séjour minimum, −10 % en réservant en direct et frais de ménage offerts.">
+<link rel="canonical" href="https://lesterrasses-lumbarda.com/tarifs.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal.css">
+<style>
+.langs{display:flex;gap:6px;margin:0 0 34px}
+.langs button{font:inherit;font-size:.72rem;letter-spacing:1.5px;padding:6px 11px;border:1px solid rgba(0,0,0,.14);border-radius:20px;background:#fff;color:var(--gray);cursor:pointer}
+.langs button.on{background:var(--dark-bg);border-color:var(--dark-bg);color:#fff}
+.sub{font-size:1rem;color:var(--gray);margin:-4px 0 26px}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.perks span{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:40px;background:#fff;border:1px solid var(--gold);color:var(--dark);font-size:.86rem;font-weight:500}
+.perks svg{width:18px;height:18px;stroke:var(--gold-dark);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.tbl{border:1px solid rgba(0,0,0,.08);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.05)}
+table.rates{width:100%;border-collapse:collapse;font-size:.92rem}
+table.rates th{background:var(--dark-bg);color:#fff;font-weight:500;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;text-align:left;padding:14px 16px}
+table.rates td{padding:12px 16px;border-top:1px solid rgba(0,0,0,.06);color:var(--dark);vertical-align:middle}
+table.rates tr:nth-child(even) td{background:#fcfbf9}
+table.rates td.p strong{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.2rem;font-weight:400;color:var(--gold-dark)}
+table.rates tr.sp td:first-child{font-style:italic}
+.notes{margin-top:22px}
+.notes p{font-size:.9rem;color:var(--gray)}
+.notes p.direct{color:var(--dark);font-weight:400}
+.cta{margin-top:30px}
+.cta a{display:inline-block;background:var(--gold);color:#fff;padding:14px 32px;border-radius:40px;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500}
+.cta a:hover{background:var(--gold-dark);text-decoration:none}
+@media(max-width:600px){table.rates{font-size:.84rem}table.rates th,table.rates td{padding:10px 9px}table.rates th{font-size:.6rem;letter-spacing:.5px}.perks span{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">Les Terrasses de Lumbarda</span><a href="/" id="back">← Retour au site</a></div></header>
+<main><div class="wrap">
+  <p class="label" id="label">Tarifs</p>
+  <h1 id="title">Nos tarifs</h1>
+  <p class="sub" id="subtitle">Prix par nuit pour l’appartement entier, jusqu’à 2 personnes</p>
+  <div class="langs" id="langs"></div>
+  <div class="perks">
+    <span><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><b id="badge_discount"></b></span>
+    <span><svg viewBox="0 0 24 24"><path d="M3 21l7-7M14 3l7 7-6 6-7-7zM9 9l6 6"/></svg><b id="badge_cleaning"></b></span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4M9 15l2 2 4-4"/></svg><b id="badge_cancel"></b></span>
+  </div>
+  <div class="tbl"><table class="rates" id="table"></table></div>
+  <div class="notes">
+    <p class="direct" id="direct"></p>
+    <p id="tax"></p>
+    <p id="cancel_note"></p>
+  </div>
+  <p class="cta"><a href="/#book" id="cta">Voir les disponibilités</a></p>
+</div></main>
+<footer><a href="/" id="home">Accueil</a><a href="cgv.html" id="terms">Conditions de réservation</a><a href="mentions-legales.html" id="legal">Mentions légales</a><a href="confidentialite.html" id="privacy">Confidentialité</a></footer>
+<script src="config.js?v=20261217"></script>
+<script>
+(function(){
+var T={"fr":{"label":"Tarifs","title":"Nos tarifs","subtitle":"Prix par nuit pour l’appartement entier, jusqu’à 2 personnes","badge_discount":"−10 % sur notre tarif de base, déjà inclus","badge_cleaning":"Frais de ménage offerts","badge_cancel":"Annulation gratuite jusqu’à 30 jours avant l’arrivée","period":"Période","price_col":"Prix par nuit","min_col":"Séjour minimum","nights":"{n} nuits","and":" et ","direct":"Les prix affichés sont nos prix en direct : ils incluent déjà la remise de 10 % sur notre tarif de base, réservée aux réservations faites sur ce site. Les frais de ménage sont offerts, quelle que soit la durée du séjour.","cancel_note":"Annulation : remboursement intégral jusqu’à 30 jours avant l’arrivée, puis 50 % jusqu’à 7 jours avant l’arrivée. À moins de 7 jours de l’arrivée, le séjour n’est pas remboursé. Détails dans nos <a href='cgv.html#annulation'>conditions de réservation</a>.","cta":"Voir les disponibilités","back":"← Retour au site","tax":"La taxe de séjour est incluse dans le prix.","doc":"Tarifs | Les Terrasses de Lumbarda","home":"Accueil","legal":"Mentions légales","privacy":"Confidentialité","terms":"Conditions de réservation"},"en":{"label":"Rates","title":"Our rates","subtitle":"Price per night for the whole apartment, up to 2 guests","badge_discount":"10% off our base rate, already included","badge_cleaning":"No cleaning fee","badge_cancel":"Free cancellation up to 30 days before arrival","period":"Period","price_col":"Price per night","min_col":"Minimum stay","nights":"{n} nights","and":" and ","direct":"The prices shown are our direct prices: they already include the 10% discount on our base rate, reserved for bookings made on this website. Cleaning is free of charge, whatever the length of your stay.","cancel_note":"Cancellation: full refund up to 30 days before arrival, then 50% up to 7 days before arrival. Within 7 days of arrival, the stay is not refundable. Details in our <a href='cgv.html#annulation'>booking terms</a> (in French).","cta":"Check availability","back":"← Back to website","tax":"Tourist tax is included in the price.","doc":"Rates | Les Terrasses de Lumbarda","home":"Home","legal":"Legal notice","privacy":"Privacy","terms":"Booking terms"},"hr":{"label":"Cijene","title":"Naše cijene","subtitle":"Cijena po noći za cijeli apartman, do 2 osobe","badge_discount":"−10 % na osnovnu cijenu, već uračunato","badge_cleaning":"Bez naknade za čišćenje","badge_cancel":"Besplatno otkazivanje do 30 dana prije dolaska","period":"Razdoblje","price_col":"Cijena po noći","min_col":"Minimalni boravak","nights":"{n} noći","and":" i ","direct":"Prikazane cijene su naše izravne cijene: već uključuju popust od 10 % na osnovnu cijenu, rezerviran za rezervacije na ovoj stranici. Završno čišćenje je besplatno, bez obzira na duljinu boravka.","cancel_note":"Otkazivanje: puni povrat do 30 dana prije dolaska, zatim 50 % do 7 dana prije dolaska. Manje od 7 dana prije dolaska boravak se ne vraća. Detalji u našim <a href='cgv.html#annulation'>uvjetima rezervacije</a> (na francuskom).","cta":"Provjerite dostupnost","back":"← Natrag na stranicu","tax":"Boravišna pristojba uključena je u cijenu.","doc":"Cijene | Les Terrasses de Lumbarda","home":"Početna","legal":"Pravne napomene","privacy":"Privatnost","terms":"Uvjeti rezervacije"},"it":{"label":"Tariffe","title":"Le nostre tariffe","subtitle":"Prezzo per notte per l’intero appartamento, fino a 2 persone","badge_discount":"−10% sulla tariffa base, già incluso","badge_cleaning":"Pulizie finali offerte","badge_cancel":"Cancellazione gratuita fino a 30 giorni prima dell’arrivo","period":"Periodo","price_col":"Prezzo per notte","min_col":"Soggiorno minimo","nights":"{n} notti","and":" e ","direct":"I prezzi indicati sono le nostre tariffe dirette: includono già lo sconto del 10% sulla tariffa base, riservato alle prenotazioni fatte su questo sito. Le pulizie finali sono offerte, qualunque sia la durata del soggiorno.","cancel_note":"Cancellazione: rimborso totale fino a 30 giorni prima dell’arrivo, poi 50% fino a 7 giorni prima dell’arrivo. A meno di 7 giorni dall’arrivo il soggiorno non è rimborsabile. Dettagli nelle nostre <a href='cgv.html#annulation'>condizioni di prenotazione</a> (in francese).","cta":"Verifica disponibilità","back":"← Torna al sito","tax":"La tassa di soggiorno è inclusa nel prezzo.","doc":"Tariffe | Les Terrasses de Lumbarda","home":"Home","legal":"Note legali","privacy":"Privacy","terms":"Condizioni di prenotazione"},"de":{"label":"Preise","title":"Unsere Preise","subtitle":"Preis pro Nacht für das ganze Apartment, bis zu 2 Personen","badge_discount":"−10 % auf unseren Grundpreis, bereits enthalten","badge_cleaning":"Keine Reinigungsgebühr","badge_cancel":"Kostenlose Stornierung bis 30 Tage vor Anreise","period":"Zeitraum","price_col":"Preis pro Nacht","min_col":"Mindestaufenthalt","nights":"{n} Nächte","and":" und ","direct":"Die angezeigten Preise sind unsere Direktpreise: Sie enthalten bereits 10 % Rabatt auf unseren Grundpreis, der nur für Buchungen über diese Website gilt. Die Endreinigung ist unabhängig von der Aufenthaltsdauer inklusive.","cancel_note":"Stornierung: volle Erstattung bis 30 Tage vor Anreise, danach 50 % bis 7 Tage vor Anreise. Weniger als 7 Tage vor Anreise wird der Aufenthalt nicht erstattet. Details in unseren <a href='cgv.html#annulation'>Buchungsbedingungen</a> (auf Französisch).","cta":"Verfügbarkeit prüfen","back":"← Zurück zur Website","tax":"Die Kurtaxe ist im Preis enthalten.","doc":"Preise | Les Terrasses de Lumbarda","home":"Startseite","legal":"Impressum","privacy":"Datenschutz","terms":"Buchungsbedingungen"}};
+var cfg=window.LT_CONFIG||{};
+var lang='fr';
+function pick(){var q=new URLSearchParams(location.search).get('lang');if(q&&T[q])return q;var s=null;try{s=localStorage.getItem('lt_lang')}catch(e){}if(s&&T[s])return s;var n=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()}).filter(function(x){return T[x]})[0];return n||'fr'}
+function money(n){try{return new Intl.NumberFormat(lang,{style:'currency',currency:cfg.currency||'EUR',maximumFractionDigits:0}).format(n)}catch(e){return n+' €'}}
+function table(d){
+  var rates=cfg.rates||[],Y=new Date().getFullYear()+1,cap=function(x){return x.charAt(0).toUpperCase()+x.slice(1)};
+  var D=function(md){var a=md.split('-');return new Date(Y,+a[0]-1,+a[1])};
+  var mon=function(md){return D(md).toLocaleDateString(lang,{month:'long'})};
+  var day=function(md){return D(md).toLocaleDateString(lang,{day:'numeric',month:'long'})};
+  var last=function(md){var x=D(md);return new Date(Y,x.getMonth()+1,0).getDate()===x.getDate()};
+  var label=function(r){
+    if(r.from.slice(3)==='01'&&last(r.to)){return r.from.slice(0,2)===r.to.slice(0,2)?cap(mon(r.from)):cap(mon(r.from))+' – '+mon(r.to)}
+    if(r.from.slice(0,2)===r.to.slice(0,2))return cap(r.from.slice(3).replace(/^0/,'')+'–'+day(r.to));
+    return cap(day(r.from))+' – '+day(r.to);
+  };
+  var row=function(l,r,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+l+'</td><td class="p"><strong>'+money(r.price)+'</strong></td><td>'+d.nights.replace('{n}',r.minNights||cfg.minNights||2)+'</td></tr>'};
+  var h='<thead><tr><th>'+d.period+'</th><th>'+d.price_col+'</th><th>'+d.min_col+'</th></tr></thead><tbody>';
+  rates.forEach(function(r){h+=row(label(r),r)});
+  (cfg.specialDates||[]).forEach(function(r){var l=r.label&&(r.label[lang]||r.label.fr);if(!l){var ds=(r.dates||[]).map(day);l=cap(ds.length>1?ds.slice(0,-1).join(', ')+d.and+ds[ds.length-1]:ds[0]||'')}h+=row(l,r,'sp')});
+  document.getElementById('table').innerHTML=h+'</tbody>';
+}
+function set(l){
+  lang=l;var d=T[l];document.documentElement.lang=l;document.title=d.doc;
+  ['back','label','title','subtitle','badge_discount','badge_cleaning','badge_cancel','direct','tax','cta','home','terms','legal','privacy'].forEach(function(k){var el=document.getElementById(k);if(el)el.textContent=d[k]});
+  document.getElementById('cancel_note').innerHTML=d.cancel_note;
+  document.getElementById('langs').innerHTML=Object.keys(T).map(function(x){return '<button type="button" data-l="'+x+'"'+(x===l?' class="on"':'')+'>'+x.toUpperCase()+'</button>'}).join('');
+  table(d);
+  try{localStorage.setItem('lt_lang',l)}catch(e){}
+}
+document.getElementById('langs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.getAttribute('data-l'))});
+set(pick());
+})();
+</script>
+</body>
+</html>
