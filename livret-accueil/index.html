@@ -98,6 +98,10 @@ body.in-section #homeTop{display:inline-flex}
 .fig.wide{margin:14px 0}.fig.wide img{width:100%;max-width:100%;border-radius:12px;border:0}
 .small{font-size:.8rem;color:var(--gray-light);margin-top:8px}
 .keyback{font-size:1.12rem;font-weight:600;line-height:1.45;color:var(--dark);background:rgba(201,169,110,.16);border:2px solid var(--gold);border-radius:12px;padding:14px 16px;margin:14px 0}
+.dir{display:inline-flex;align-items:center;gap:3px;color:var(--gold-dark);font-weight:500;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(184,148,79,.35);text-underline-offset:3px}
+.dir svg.pin{width:15px;height:15px}
+.emergency .dir{color:var(--gold)}
+.fig.host{margin:14px 0}.fig.host img{width:100%;max-width:440px;border-radius:14px;border:0}
 .place{color:var(--gold-dark);font-weight:500;text-decoration:underline;text-decoration-color:rgba(184,148,79,.35);text-underline-offset:3px}
 .place svg.pin{width:15px;height:15px;margin-left:4px;vertical-align:-2px}
 .maplink{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:4px;border-radius:50%;background:rgba(201,169,110,.15);color:var(--gold-dark);vertical-align:middle}
@@ -182,7 +186,7 @@ footer a{color:var(--gray)}
 </div>
 <a class="fab" id="fab" href="#" aria-label="WhatsApp"></a>
 
-<script src="/livret-accueil/guide-config.js?v=20261217"></script>
+<script src="/livret-accueil/guide-config.js?v=20261217-2"></script>
 <script>
 /* Adresse de chaque page : lesterrasses-lumbarda.com/livret-accueil/<slug> */
 var BASE='/livret-accueil/';
@@ -225,7 +229,10 @@ function val(k){
 function mapUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
 function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var PIN='<svg class="i pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+function dirLink(href){return '<a class="dir" href="'+esc(href)+'" target="_blank" rel="noopener">'+PIN+esc((T().ui&&T().ui.dir)||'Itinéraire')+'</a>'}
 function fill(s){return String(s)
+  .replace(/\{DIRURL:([^}]+)\}/g,function(_,u){return dirLink(u)})
+  .replace(/\{DIR:([^}]+)\}/g,function(_,q){return dirLink('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q))})
   .replace(/\{MAP:([^}]+)\}/g,function(_,q){return '<a class="maplink" href="'+mapUrl(q)+'" target="_blank" rel="noopener" aria-label="Google Maps">'+PIN+'</a>'})
   .replace(/\{(\w+)\}/g,function(_,k){var v=val(k);if(v===undefined||v==='')return /^(localhost|127\.)/.test(location.hostname)?'<em style="color:#b00">[…]</em>':'';var q=(GUIDE_CONFIG.MAPS||{})[k];return q?'<a class="place" href="'+mapUrl(q)+'" target="_blank" rel="noopener">'+esc(v)+PIN+'</a>':v})}
 function plain(s){var d=document.createElement('div');d.innerHTML=fill(s);return d.textContent}
